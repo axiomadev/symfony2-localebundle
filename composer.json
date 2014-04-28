@@ -1,0 +1,22 @@
+{
+    "name": "axioma/locale-bundle",
+    "type": "symfony-bundle",
+    "description": "List of locales",
+    "keywords": ["locale", "bundle"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Dmitry Sizov",
+            "email": "d.sizov@axioma.lv"
+        }
+    ],
+    "autoload": {
+        "psr-0": { "Axioma\\LocaleBundle": "" }
+    },
+    "require": {
+        "a2lix/translation-form-bundle": "1.*@dev",
+        "jms/i18n-routing-bundle": "1.1.*"
+    },
+    "minimum-stability": "dev",
+    "target-dir": "Axioma/LocaleBundle"
+}

@@ -1,0 +1,10 @@
+parameters:
+    axioma.locales.admin.group: Сервисы
+    axioma.locales.admin.label: Языки
+
+services:
+    axioma.admin.locales:
+        class: Axioma\LocaleBundle\Admin\LocaleAdmin
+        arguments: [null, Axioma\LocaleBundle\Entity\Locale, SonataAdminBundle:CRUD]
+        tags:
+          - { name: sonata.admin, manager_type: orm, group: %axioma.locales.admin.group%, label: %axioma.locales.admin.label% }
