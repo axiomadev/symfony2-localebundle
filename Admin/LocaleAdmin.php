@@ -36,7 +36,13 @@ class LocaleAdmin extends Admin
                 'code',
                 'locale'
             )
-            ->add('isActive')
+            ->add(
+                'isActive',
+                null,
+                array(
+                    'required' => false,
+                )
+            )
         ;
     }
 
@@ -57,6 +63,12 @@ class LocaleAdmin extends Admin
                     'editable' => true
                 )
             )
+            ->add('_action', 'actions', array(
+                'actions' => array(
+                    'edit' => array(),
+                    'delete' => array(),
+                )
+            ));
         ;
     }
 

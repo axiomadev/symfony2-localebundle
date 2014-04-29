@@ -8,3 +8,13 @@ services:
         arguments: [null, Axioma\LocaleBundle\Entity\Locale, SonataAdminBundle:CRUD]
         tags:
           - { name: sonata.admin, manager_type: orm, group: %axioma.locales.admin.group%, label: %axioma.locales.admin.label% }
+
+    axioma.locale.form.type.gedmo_translations:
+            class: Axioma\LocaleBundle\Form\Type\GedmoTranslationsType
+            arguments:
+                - @a2lix_translation_form.gedmo.listener.translations
+                - @a2lix_translation_form.gedmo.service.translation
+                - @doctrine.orm.entity_manager
+                - %a2lix_translation_form.default_required%
+            tags:
+                - { name: form.type, alias: translations_gedmo }
