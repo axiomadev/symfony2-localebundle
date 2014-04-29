@@ -31,15 +31,25 @@ class LocaleAdmin extends Admin
     protected function configureFormFields(FormMapper $formMapper)
     {
         $formMapper
-            ->add('title')
+            ->add(
+                'title',
+                null,
+                array(
+                    'label' => 'admin.locale.title'
+                )
+            )
             ->add(
                 'code',
-                'locale'
+                'locale',
+                array(
+                    'label' => 'admin.locale.code'
+                )
             )
             ->add(
                 'isActive',
                 null,
                 array(
+                    'label' => 'admin.locale.isActive',
                     'required' => false,
                 )
             )
@@ -54,12 +64,25 @@ class LocaleAdmin extends Admin
     protected function configureListFields(ListMapper $listMapper)
     {
         $listMapper
-            ->add('title')
-            ->add('code')
+            ->add(
+                'title',
+                null,
+                array(
+                    'label' => 'admin.locale.title'
+                )
+            )
+            ->add(
+                'code',
+                null,
+                array(
+                    'label' => 'admin.locale.code'
+                )
+            )
             ->add(
                 'isActive',
                 null,
                 array(
+                    'label' => 'admin.locale.isActive',
                     'editable' => true
                 )
             )
@@ -80,7 +103,20 @@ class LocaleAdmin extends Admin
     protected function configureDatagridFilters(DatagridMapper $datagridMapper)
     {
         $datagridMapper
-            ->add('title')
-            ->add('code');
+            ->add(
+                'title',
+                null,
+                array(
+                    'label' => 'admin.locale.title'
+                )
+            )
+            ->add(
+                'code',
+                null,
+                array(
+                    'label' => 'admin.locale.code'
+                )
+            )
+        ;
     }
 }
