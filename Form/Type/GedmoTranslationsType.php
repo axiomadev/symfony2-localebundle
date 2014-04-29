@@ -27,11 +27,6 @@ class GedmoTranslationsType extends BaseGedmoTranslationsType
         parent::__construct($translationsListener, $translationForm, $locales, $required);
     }
 
-    public function getParent()
-    {
-        return 'a2lix_translations_gedmo';
-    }
-
     /**
      * {@inheritDoc}
      */

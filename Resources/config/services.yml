@@ -17,4 +17,4 @@ services:
                 - @doctrine.orm.entity_manager
                 - %a2lix_translation_form.default_required%
             tags:
-                - { name: form.type, alias: translations_gedmo }
+                - { name: form.type, alias: a2lix_translations_gedmo }
