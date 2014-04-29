@@ -3,6 +3,7 @@
 namespace Axioma\LocaleBundle\Entity;
 
 use Doctrine\ORM\Mapping AS ORM;
+use Gedmo\Mapping\Annotation as Gedmo;
 use Symfony\Component\Validator\Constraints as Assert;
 use Axioma\LocaleBundle\Entity\LocaleTranslation;
 use Doctrine\Common\Collections\ArrayCollection;
