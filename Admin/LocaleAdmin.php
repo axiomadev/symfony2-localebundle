@@ -6,6 +6,7 @@ use Sonata\AdminBundle\Admin\Admin;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
+use Symfony\Component\Locale\Locale;
 
 class LocaleAdmin extends Admin
 {
@@ -30,19 +31,42 @@ class LocaleAdmin extends Admin
      */
     protected function configureFormFields(FormMapper $formMapper)
     {
+        $locales = Locale::getLocales();
+
+        // Remove disable languages
+        foreach ($locales as $key => $code) {
+            if (mb_strlen($code) !== 2) {
+                unset ($locales[$key]);
+            }
+        }
+
+        // Set names
+        $locales = array_flip($locales);
+        foreach ($locales as $locale => $null) {
+            $locales[$locale] = Locale::getDisplayLanguage($locale);
+        }
+
         $formMapper
             ->add(
-                'title',
-                null,
+                'translations',
+                'a2lix_translations_gedmo',
                 array(
-                    'label' => 'admin.locale.title'
+                    'required' => true,
+                    'translatable_class' => 'Axioma\LocaleBundle\Entity\Locale',
+                    'fields' => array(
+                        'title' => array(
+                            'label' => 'admin.locale.title',
+                            'field_type' => 'text',
+                        )
+                    )
                 )
             )
             ->add(
                 'code',
-                'locale',
+                'choice',
                 array(
-                    'label' => 'admin.locale.code'
+                    'label' => 'admin.locale.code',
+                    'choices' => $locales
                 )
             )
             ->add(

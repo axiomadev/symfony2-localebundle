@@ -37,6 +37,6 @@ class GedmoTranslationsType extends BaseGedmoTranslationsType
      */
     public function getName()
     {
-        return 'translations_gedmo';
+        return 'a2lix_translations_gedmo';
     }
 }
