@@ -6,16 +6,19 @@ Configuration
 ---------
 
 - Add line to the block "require":
+
 ```yaml
 "axioma/locale-bundle": "dev-master"
 ```
 
 - Run composer
+
 ```bash
 composer update axioma/locale-bundle
 ```
 
 - Enable bundle in AppKernel.php:
+
 ```php
 "new Axioma\LocaleBundle\LocaleBundle(),"
 ```
