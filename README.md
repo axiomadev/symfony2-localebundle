@@ -1,25 +1,36 @@
 Axioma Locale Bundle
 =====================
+
 ---------
 Configuration
 ---------
 
 - Add line to the block "require":
-    "axioma/locale-bundle": "dev-master"
+```yaml
+"axioma/locale-bundle": "dev-master"
+```
 
 - Run composer
+```bash
+composer update axioma/locale-bundle
+```
 
 - Enable bundle in AppKernel.php:
-    "new Axioma\LocaleBundle\LocaleBundle(),"
+```php
+"new Axioma\LocaleBundle\LocaleBundle(),"
+```
 
 ---------
 Using
 ---------
 
-You can add new locales in admin block 'Locales'. After it field type 'a2lix_translations_gedmo' will load available locales from database and pass them to your edit form
+You can add new locales in admin block 'Locales'.
+After that field type 'a2lix_translations_gedmo' will load available locales
+from database and pass them to your edit form
 
 For example:
 
+```php
 $formMapper
     ->add(
         'translations',
@@ -34,3 +45,4 @@ $formMapper
             )
         )
     )
+```
