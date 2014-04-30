@@ -9,12 +9,14 @@ use Axioma\LocaleBundle\Entity\LocaleTranslation;
 use Doctrine\Common\Collections\ArrayCollection;
 use Axioma\AdminBundle\Annotation\TranslatableFieldAnnotation;
 use Axioma\AdminBundle\Validator\Constraints as AxiomaAssert;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 /**
  * @ORM\Entity(repositoryClass="Axioma\LocaleBundle\Entity\Repository\LocaleRepository")
  * @ORM\Table(name="locales")
  * @Gedmo\TranslationEntity(class="\Axioma\LocaleBundle\Entity\LocaleTranslation")
  * @AxiomaAssert\Translatable
+ * @UniqueEntity("code")
  */
 class Locale
 {
