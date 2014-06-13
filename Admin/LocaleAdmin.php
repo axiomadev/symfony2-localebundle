@@ -129,8 +129,9 @@ class LocaleAdmin extends Admin
         $datagridMapper
             ->add(
                 'title',
-                null,
+                'doctrine_orm_callback',
                 array(
+                    'callback' => array($this, 'getTitleFilter'),
                     'label' => 'admin.locale.title'
                 )
             )
@@ -143,4 +144,22 @@ class LocaleAdmin extends Admin
             )
         ;
     }
+
+    public function getTitleFilter($queryBuilder, $alias, $field, $value)
+    {
+        if (!$value['value']) {
+            return;
+        }
+
+        /**
+         * @var $queryBuilder QueryBuilder
+         */
+        $queryBuilder
+            ->leftJoin(sprintf('%s.translations', $alias),'t')
+            ->where('t.field = :titleField')
+            ->andWhere('t.content LIKE :value')
+            ->setParameters(array('titleField' => 'title', 'value' => '%'.$value['value'].'%'))
+        ;
+    }
+
 }
